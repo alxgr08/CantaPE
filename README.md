@@ -2,32 +2,32 @@
 
 **[Descargar CantaPE.apk](https://github.com/alxgr08/CantaPE/releases/latest/download/CantaPE.apk)** · Android 8.0 o superior
 
-Si tienes una bodega, un puesto o cualquier negocio que cobra por Yape, sabes lo que es estar atendiendo y tener que mirar el celular a cada rato para confirmar si el pago llegó. **CantaPE lo dice en voz alta por ti**: cuando entra un Yape, el teléfono anuncia algo como *"Recibiste 25 soles de María"*.
+Quien atiende una bodega, un puesto o cualquier negocio que cobra con Yape conoce la rutina: revisar el celular una y otra vez para comprobar si el pago entró. **CantaPE te avisa en voz alta**: cada vez que llega un Yape, el teléfono dice algo como *"Recibiste 25 soles de María"*.
 
-## Qué hace
+## Funciones
 
-- **Anuncia por voz cada Yape recibido**: solo el aviso, con el monto, o completo con el nombre de quien pagó.
-- **Te saluda por tu nombre** y te deja elegir el tipo de voz y el volumen.
-- **Guarda un historial** con un calendario semanal (o mensual) donde ves cada pago y el total del día.
-- **Sigue funcionando con la pantalla apagada** y se reactiva solo si reinicias el teléfono.
+- **Lee en voz alta los Yapes que recibes**: puedes elegir solo el aviso, el aviso con el monto o la versión completa con el nombre de quien pagó.
+- **Se personaliza**: te saluda por tu nombre y puedes ajustar la voz y el volumen.
+- **Lleva un registro** en un calendario semanal o mensual con cada pago y lo recaudado en el día.
+- **Trabaja aunque la pantalla esté apagada** y vuelve a activarse por sí sola cuando reinicias el celular.
 
-## Cómo empezar
+## Primeros pasos
 
-1. Instala el APK desde el enlace de arriba.
-2. Abre CantaPE y toca **Vincular avisos de Yape**.
-3. Activa el acceso a notificaciones cuando Android te lo pida.
-4. Elige qué quieres escuchar y prueba la voz con **Probar voz**.
+1. Descarga e instala el APK con el enlace de arriba.
+2. Entra a CantaPE y pulsa **Vincular avisos de Yape**.
+3. Concede el acceso a notificaciones cuando Android lo solicite.
+4. Define qué quieres oír y compruébalo con **Probar voz**.
 
-## Tu privacidad
+## Privacidad
 
-- CantaPE **solo lee los avisos de Yape** e ignora los de cualquier otra app.
-- **No usa internet**, no pide contactos, SMS ni acceso a tu cuenta bancaria.
-- El historial se queda **solo en tu teléfono** y se borra si desinstalas la app.
-- Nunca guarda números de teléfono, solo el nombre que aparece en el aviso.
+- **Únicamente revisa las notificaciones de Yape**; las de otras aplicaciones se descartan.
+- **Funciona sin internet** y no solicita contactos, SMS ni datos de tu banco.
+- El historial **permanece en tu celular** y desaparece al desinstalar la aplicación.
+- No almacena números telefónicos, solo el nombre que muestra la notificación.
 
-> CantaPE es una app independiente: no pertenece a Yape ni al BCP. Anuncia lo que llega en la notificación, pero no reemplaza revisar tus movimientos en Yape.
+> CantaPE es un proyecto independiente, sin relación con Yape ni con el BCP. Repite lo que indica la notificación, así que conviene confirmar tus movimientos dentro de Yape.
 
-## Hecho con
+## Tecnologías
 
 Java · Android nativo · Text-to-Speech de Android.
 
