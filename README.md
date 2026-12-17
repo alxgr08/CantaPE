@@ -1,37 +1,52 @@
-# CantaPE 1.5
+# CantaPE
 
-**[Descargar CantaPE.apk](https://github.com/alxgr08/CantaPE/releases/latest/download/CantaPE.apk)** (Android 8.0 o superior)
+**[Descargar CantaPE.apk](https://github.com/alxgr08/CantaPE/releases/latest/download/CantaPE.apk)** · Android 8.0 o superior
 
-Aplicación Android independiente que anuncia por voz el importe detectado en una notificación de pago recibido de Yape. No pertenece a Yape ni al BCP, no modifica Yape y no se conecta a una cuenta bancaria.
+Si tienes una bodega, un puesto o cualquier negocio que cobra por Yape, sabes lo que es estar atendiendo y tener que mirar el celular a cada rato para confirmar si el pago llegó. **CantaPE lo dice en voz alta por ti**: cuando entra un Yape, el teléfono anuncia algo como *"Recibiste 25 soles de María"*.
 
-## Instalar y usar
+## Qué hace
 
-1. Para pruebas de desarrollo, instala `CantaPE.apk` desde el enlace de descarga de arriba en un teléfono Android 8.0 o posterior. Google Play Protect puede bloquear la instalación directa de un APK con acceso a notificaciones. Para las opciones de distribución sin Google Play, consulta `release/DISTRIBUCION_SIN_GOOGLE_PLAY.md`.
-2. Abre **CantaPE** y pulsa **Vincular avisos de Yape**.
-3. Lee la explicación del permiso y, si estás de acuerdo, activa el acceso a notificaciones para **CantaPE** en los ajustes de Android.
-4. Elige qué quieres que cante la app (solo aviso, con cantidad o completo con nombre) y cámbialo cuando quieras. Configura el nombre de bienvenida, el tipo de voz y el volumen. Usa **Probar voz** para escuchar el resultado.
-5. Abre **Ver todos los Yapes detectados**: el calendario muestra la semana actual (desplegable a mes completo) con nombre, monto y total.
+- **Anuncia por voz cada Yape recibido**: solo el aviso, con el monto, o completo con el nombre de quien pagó.
+- **Te saluda por tu nombre** y te deja elegir el tipo de voz y el volumen.
+- **Guarda un historial** con un calendario semanal (o mensual) donde ves cada pago y el total del día.
+- **Sigue funcionando con la pantalla apagada** y se reactiva solo si reinicias el teléfono.
 
-El APK de `release/` se firma con `cantape-release.jks`, configurado en `keystore.properties` (ambos fuera de Git; haz copia de seguridad). Compila con `gradlew.bat assembleRelease`.
+## Cómo empezar
 
-## Privacidad y límites
+1. Instala el APK desde el enlace de arriba.
+2. Abre CantaPE y toca **Vincular avisos de Yape**.
+3. Activa el acceso a notificaciones cuando Android te lo pida.
+4. Elige qué quieres escuchar y prueba la voz con **Probar voz**.
 
-- El permiso de escucha de Android puede exponer notificaciones de todas las apps. El código descarta inmediatamente cualquier aviso cuyo paquete no sea `com.bcp.innovacxion.yapeapp`.
-- Solo se examinan el título y el texto visible del aviso. No se piden permisos de Internet, contactos, SMS, almacenamiento ni accesibilidad.
-- El historial local guarda el importe, la fecha, el nombre del remitente tal como lo muestra el aviso (solo letras, nunca números de teléfono) y un identificador de notificación convertido en hash para evitar duplicados. No almacena el texto completo del aviso.
-- Mientras los anuncios están activos, `KeepAliveService` mantiene el proceso en primer plano con un aviso fijo para que el sistema no lo congele con la pantalla apagada. `BootReceiver` lo reinicia tras reiniciar el teléfono o actualizar la app. El historial permanece en este teléfono; se borra al desinstalar la app.
-- El nombre del titular no está disponible mediante los avisos. Se introduce manualmente; del nombre completo solo se guarda el primer nombre y el primer apellido para el saludo.
-- Las opciones Hombre y Mujer usan tonos grave y agudo de la voz española instalada. Android no garantiza voces de ambos géneros. El control de volumen ajusta el volumen multimedia del teléfono cuando se habla y puede verse limitado por el dispositivo o sus modos de silencio.
-- Al pausar la app, no se anuncian ni se registran nuevos avisos. Al reactivarla, continúa con los siguientes avisos sin borrar el historial.
-- Se exige una expresión de recepción y un importe inequívoco con `S/`, `PEN` o `soles`. Si el título y el cuerpo repiten el mismo importe se admite; si aparecen importes distintos se ignora el aviso. Si Yape cambia el formato, habrá que adaptar el analizador.
-- El audio y el total reflejan avisos detectados; no consultan ni certifican los movimientos bancarios. Comprueba el pago en los movimientos de Yape.
+## Tu privacidad
 
-## Compilar
+- CantaPE **solo lee los avisos de Yape** e ignora los de cualquier otra app.
+- **No usa internet**, no pide contactos, SMS ni acceso a tu cuenta bancaria.
+- El historial se queda **solo en tu teléfono** y se borra si desinstalas la app.
+- Nunca guarda números de teléfono, solo el nombre que aparece en el aviso.
 
-Abre esta carpeta en Android Studio y ejecuta `assembleDebug`, o ejecuta `gradlew.bat assembleDebug` con Android SDK y JDK 17 o 21 instalados.
+> CantaPE es una app independiente: no pertenece a Yape ni al BCP. Anuncia lo que llega en la notificación, pero no reemplaza revisar tus movimientos en Yape.
 
-## Probar solo en tu teléfono
+## Hecho con
 
-La preparación para Google Play no hace que un APK instalado desde Archivos se considere descargado de Google Play. El uso compartido interno de Google Play también requiere una cuenta de desarrollador con acceso a Play Console.
+Java · Android nativo · Text-to-Speech de Android.
 
-Para una prueba personal sin publicar la app, Android Studio o ADB pueden instalarla **una sola vez** por USB. Después puedes desconectar el cable y desactivar Depuración por USB; la app instalada continúa funcionando y escuchando avisos mientras mantengas su permiso de notificaciones. Una actualización posterior sí requerirá volver a instalar un APK.
+<details>
+<summary><b>Para desarrolladores: compilar y detalles técnicos</b></summary>
+
+### Compilar
+
+Abre la carpeta en Android Studio y ejecuta `assembleDebug`, o `gradlew.bat assembleDebug` con Android SDK y JDK 17 o 21.
+
+El APK de release se firma con `cantape-release.jks`, configurado en `keystore.properties` (ambos fuera de Git). Compila con `gradlew.bat assembleRelease`. Opciones de distribución sin Google Play en `release/DISTRIBUCION_SIN_GOOGLE_PLAY.md`.
+
+### Detalles
+
+- Descarta cualquier notificación cuyo paquete no sea `com.bcp.innovacxion.yapeapp`; solo examina el título y el texto visible.
+- Exige una expresión de recepción y un importe inequívoco con `S/`, `PEN` o `soles`. Si aparecen importes distintos, ignora el aviso. Si Yape cambia el formato, habrá que adaptar el analizador.
+- Los duplicados se evitan con un hash del identificador de la notificación.
+- `KeepAliveService` mantiene el proceso en primer plano; `BootReceiver` lo reinicia tras reiniciar o actualizar.
+- Las voces Hombre y Mujer usan tonos grave y agudo de la voz española instalada; Android no garantiza ambas voces.
+- Play Protect puede bloquear la instalación directa de un APK con acceso a notificaciones. Para pruebas personales, se puede instalar una vez por USB con Android Studio o ADB.
+
+</details>
